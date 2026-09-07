@@ -38,6 +38,10 @@ class BTvertex:
 # Runtime: O(n)
 def calculate_sizes(v):
 
+    # Take care of tree edges
+    if v is None:
+        pass
+
     # Set leaf size to 1
     if not v.left and not v.right:
         v.size = 1
@@ -68,5 +72,27 @@ def calculate_sizes(v):
 # Runtime: O(h) 
 
 def FindDescendantOfSize(t, v):
-    # Your code goes here 
-    pass 
+
+    # Set size bound
+    upper = 2*t-1
+
+    # Define size function that returns 0 if node is None
+    def return_size(node):
+        if node is None:
+            return 0
+        return node.size
+
+    # Current vertex
+    w = v
+
+    # Find vertex at the boundary size
+    while w.size > upper:
+
+        # Move to the larger subtree
+        if return_size(w.left) > return_size(w.right):
+            next = w.left
+        else:
+            next = w.right
+        w = next
+
+    return w
