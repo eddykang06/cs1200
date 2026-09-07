@@ -37,8 +37,24 @@ class BTvertex:
 # ... tree rooted at vertex v to the size of that subtree
 # Runtime: O(n)
 def calculate_sizes(v):
-    # Your code goes here
-    pass 
+
+    # Set leaf size to 1
+    if not v.left and not v.right:
+        v.size = 1
+        return 1
+
+    # Node with 1 child
+    elif not v.left and v.right:
+        v.size = 1 + calculate_sizes(v.right)
+
+    elif v.left and not v.right:
+        v.size = 1 + calculate_sizes(v.left)
+
+    # Node with 2 children
+    else:
+        v.size = 1 + calculate_sizes(v.right) + calculate_sizes(v.left)
+
+    return v.size
 
 
 #
