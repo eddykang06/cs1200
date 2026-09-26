@@ -52,6 +52,7 @@ class BinarySearchTree:
     ind: a number between 0 and n-1 (the number of nodes/objects)
     returns BinarySearchTree/Node or None
     '''
+    # Wrong
     def select(self, ind):
         left_size = 0
         if self.left is not None:
@@ -61,7 +62,7 @@ class BinarySearchTree:
         if left_size > ind and self.left is not None:
             return self.left.select(ind)
         if left_size < ind and self.right is not None:
-            return self.right.select(ind)
+            return self.right.select(ind - left_size -1)
         return None
 
 
@@ -69,6 +70,7 @@ class BinarySearchTree:
     Searches for a given key
     returns a pointer to the object with target key or None (Roughgarden)
     '''
+    # Good!
     def search(self, key):
         if self is None:
             return None
@@ -88,16 +90,18 @@ class BinarySearchTree:
     
     returns the original (top level) tree - allows for easy chaining in tests
     '''
+    # Bad runtime
     def insert(self, key):
         if self.key is None:
             self.key = key
-        elif self.key > key: 
+            return self
+        self._size += 1
+        if self.key > key: 
             if self.left is None:
                 self.left = BinarySearchTree(self.debugger)
             self.left.insert(key)
-        elif self.key < key:
+        else:
             if self.right is None:
                 self.right = BinarySearchTree(self.debugger)
             self.right.insert(key)
-        self.calculate_sizes()
         return self
